@@ -19,7 +19,7 @@ traffic_by_hour.png
 ```
 
 * Figure 1: Average Traffic Volume by Hour*
-![alt text](image.png)
+![alt text](traffic_by_hour.png)
 
 ## Description
 
@@ -50,7 +50,7 @@ weekday_vs_weekend.png
 ```
 
 * Figure 2: Weekday vs Weekend Traffic*
-![alt text](image-1.png)
+![alt text](weekday_vs_weekend.png)
 
 ## Description
 
@@ -81,7 +81,7 @@ temperature_vs_traffic.png
 ```
 
 * Figure 3: Temperature vs Traffic Volume*
-![alt text](image-2.png)
+![alt text](temperature_vs_traffic.png)
 ## Description
 
 This scatter plot examines the relationship between temperature and traffic volume.

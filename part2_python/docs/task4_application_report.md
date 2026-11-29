@@ -194,32 +194,32 @@ Include screenshots demonstrating:
 ### Figure 1
 
 Query traffic for a specific date and time.
-![alt text](image-3.png)
+![alt text](<traffic for a specific date and time-1.png>)
 
 ### Figure 2
 
 Identify peak traffic hours.
-![alt text](image-4.png)
+![alt text](<peak traffic hours-1.png>)
 
 ### Figure 3
 
 Compare weekday and weekend traffic.
-![alt text](image-5.png)
+![alt text](<weekday and weekend traffic-1.png>)
 
 ### Figure 4
 
 Recommended travel periods.
-![alt text](image-6.png)
+![alt text](<Recommended travel periods-1.png>)
 
 ### Figure 5
 
 Invalid date input and error handling.
-![alt text](image-7.png)
+![alt text](<error handling-1.png>)
 
 ### Figure 6
 
 Application log file.
-![alt text](image-8.png)
+![alt text](<Application log file-1.png>)
 
 ---
 
