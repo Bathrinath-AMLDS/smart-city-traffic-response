@@ -1,421 +1,319 @@
-{
- "cells": [
-  {
-   "cell_type": "code",
-   "execution_count": 1,
-   "id": "c5311de1-69a2-4e42-a901-70ae949f78be",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "import pandas as pd\n",
-    "import logging\n",
-    "from pathlib import Path\n",
-    "\n",
-    "# Configure Logging\n",
-    "LOG_DIR = Path(\"../logs\")\n",
-    "LOG_DIR.mkdir(parents=True, exist_ok=True)\n",
-    "\n",
-    "logging.basicConfig(\n",
-    "    filename=LOG_DIR / \"pipeline.log\",\n",
-    "    level=logging.INFO,\n",
-    "    format=\"%(asctime)s - %(levelname)s - %(message)s\"\n",
-    ")\n",
-    "\n",
-    "logger = logging.getLogger(__name__)"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 2,
-   "id": "e9bb1b8a-ce3a-494b-b327-18e5eb712af6",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "# Define Expected Schema\n",
-    "EXPECTED_COLUMNS = [\n",
-    "    \"holiday\",\n",
-    "    \"temp\",\n",
-    "    \"rain_1h\",\n",
-    "    \"snow_1h\",\n",
-    "    \"clouds_all\",\n",
-    "    \"weather_main\",\n",
-    "    \"weather_description\",\n",
-    "    \"date_time\",\n",
-    "    \"traffic_volume\"\n",
-    "]"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 3,
-   "id": "8f20257f-f629-4f81-b1ed-26935f0e7d70",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "#Load CSV With Exception Handling \n",
-    "def load_data(file_path):\n",
-    "    try:\n",
-    "        df = pd.read_csv(file_path)\n",
-    "\n",
-    "        logger.info(\n",
-    "            \"Dataset loaded successfully. \"\n",
-    "            f\"Rows={df.shape[0]}, Columns={df.shape[1]}\"\n",
-    "        )\n",
-    "\n",
-    "        return df\n",
-    "\n",
-    "    except FileNotFoundError:\n",
-    "        logger.error(\n",
-    "            f\"File not found: {file_path}\",\n",
-    "            exc_info=True\n",
-    "        )\n",
-    "        raise\n",
-    "\n",
-    "    except pd.errors.ParserError:\n",
-    "        logger.error(\n",
-    "            \"CSV parsing error.\",\n",
-    "            exc_info=True\n",
-    "        )\n",
-    "        raise"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 4,
-   "id": "c0c8ff9a-62c9-4cbd-b656-bd19c5d66878",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "#Validate Schema\n",
-    "def validate_schema(df):\n",
-    "    missing_columns = [\n",
-    "        col for col in EXPECTED_COLUMNS\n",
-    "        if col not in df.columns\n",
-    "    ]\n",
-    "\n",
-    "    if missing_columns:\n",
-    "\n",
-    "        logger.error(\n",
-    "            f\"Missing columns: {missing_columns}\"\n",
-    "        )\n",
-    "\n",
-    "        raise ValueError(\n",
-    "            f\"Schema validation failed. Missing columns: {missing_columns}\"\n",
-    "        )\n",
-    "\n",
-    "    logger.info(\n",
-    "        \"Schema validation completed successfully.\"\n",
-    "    )"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 5,
-   "id": "1331dd39-e9cd-484d-adbe-5d305a38ed03",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "# Standardise Categorical Values\n",
-    "\n",
-    "def standardize_categorical_values(df):\n",
-    "    \"\"\"\n",
-    "    Standardize categorical columns.\n",
-    "    \"\"\"\n",
-    "\n",
-    "    df[\"weather_main\"] = (\n",
-    "        df[\"weather_main\"]\n",
-    "        .astype(str)\n",
-    "        .str.strip()\n",
-    "        .str.title()\n",
-    "    )\n",
-    "\n",
-    "    df[\"weather_description\"] = (\n",
-    "        df[\"weather_description\"]\n",
-    "        .astype(str)\n",
-    "        .str.strip()\n",
-    "        .str.lower()\n",
-    "    )\n",
-    "\n",
-    "    df[\"holiday\"] = (\n",
-    "        df[\"holiday\"]\n",
-    "        .astype(str)\n",
-    "        .str.strip()\n",
-    "    )\n",
-    "\n",
-    "    logger.info(\n",
-    "        \"Categorical value standardization completed.\"\n",
-    "    )\n",
-    "\n",
-    "    return df"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 6,
-   "id": "1353e381-7f50-43c2-a0d2-fce0a2f3f04a",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "#Parse and Validate DateTime\n",
-    "\n",
-    "def parse_datetime(df):\n",
-    "\n",
-    "    df[\"date_time\"] = pd.to_datetime(\n",
-    "        df[\"date_time\"],\n",
-    "        errors=\"coerce\"\n",
-    "    )\n",
-    "\n",
-    "    invalid_dates = df[\"date_time\"].isna().sum()\n",
-    "\n",
-    "    if invalid_dates > 0:\n",
-    "\n",
-    "        logger.warning(\n",
-    "            f\"Found {invalid_dates} invalid date values.\"\n",
-    "        )\n",
-    "\n",
-    "        df = df.dropna(subset=[\"date_time\"])\n",
-    "\n",
-    "    logger.info(\n",
-    "        \"DateTime parsing completed successfully.\"\n",
-    "    )\n",
-    "\n",
-    "    return df"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 7,
-   "id": "5a2f344b-516a-4e79-81bf-9105aa3c3a74",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "#Remove Duplicate Rows\n",
-    "\n",
-    "def remove_duplicates(df):\n",
-    "\n",
-    "    duplicate_count = df.duplicated().sum()\n",
-    "\n",
-    "    if duplicate_count > 0:\n",
-    "\n",
-    "        df = df.drop_duplicates()\n",
-    "\n",
-    "        logger.warning(\n",
-    "            f\"Removed {duplicate_count} duplicate rows.\"\n",
-    "        )\n",
-    "\n",
-    "    else:\n",
-    "\n",
-    "        logger.info(\n",
-    "            \"No duplicate rows detected.\"\n",
-    "        )\n",
-    "\n",
-    "    return df"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 8,
-   "id": "cdfe1dcc-e314-4e6a-aad2-5c3bab869785",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "# Detect Impossible Values\n",
-    "\n",
-    "def detect_outliers(df):\n",
-    "\n",
-    "    # Invalid temperature\n",
-    "    invalid_temp = df[\"temp\"] <= 0\n",
-    "\n",
-    "    invalid_temp_count = invalid_temp.sum()\n",
-    "\n",
-    "    # Invalid rainfall\n",
-    "    invalid_rain = df[\"rain_1h\"] > 9000\n",
-    "\n",
-    "    invalid_rain_count = invalid_rain.sum()\n",
-    "\n",
-    "    logger.warning(\n",
-    "        f\"Detected {invalid_temp_count} invalid temperature values.\"\n",
-    "    )\n",
-    "\n",
-    "    logger.warning(\n",
-    "        f\"Detected {invalid_rain_count} rainfall outliers.\"\n",
-    "    )\n",
-    "\n",
-    "    return df, invalid_temp, invalid_rain"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 9,
-   "id": "929aaf63-22df-4997-b15d-099ca7f78475",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "def impute_outliers(df, invalid_temp, invalid_rain):\n",
-    "\n",
-    "    invalid_temp_count = invalid_temp.sum()\n",
-    "    invalid_rain_count = invalid_rain.sum()\n",
-    "\n",
-    "    df[\"month\"] = df[\"date_time\"].dt.month\n",
-    "\n",
-    "    for month in df[\"month\"].unique():\n",
-    "\n",
-    "        month_mask = df[\"month\"] == month\n",
-    "\n",
-    "        temp_median = df.loc[\n",
-    "            month_mask & (~invalid_temp),\n",
-    "            \"temp\"\n",
-    "        ].median()\n",
-    "\n",
-    "        rain_median = df.loc[\n",
-    "            month_mask & (~invalid_rain),\n",
-    "            \"rain_1h\"\n",
-    "        ].median()\n",
-    "\n",
-    "        df.loc[\n",
-    "            month_mask & invalid_temp,\n",
-    "            \"temp\"\n",
-    "        ] = temp_median\n",
-    "\n",
-    "        df.loc[\n",
-    "            month_mask & invalid_rain,\n",
-    "            \"rain_1h\"\n",
-    "        ] = rain_median\n",
-    "\n",
-    "    logger.warning(\n",
-    "        f\"Imputed {invalid_temp_count} invalid temperature values using monthly median.\"\n",
-    "    )\n",
-    "\n",
-    "    logger.warning(\n",
-    "        f\"Imputed {invalid_rain_count} rainfall outliers using monthly median.\"\n",
-    "    )\n",
-    "\n",
-    "    return df"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 10,
-   "id": "331b3a2f-aab6-41c7-b1b0-cdd40150e0cd",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "# Save Cleaned Dataset\n",
-    "\n",
-    "from pathlib import Path\n",
-    "\n",
-    "def save_cleaned_data(df):\n",
-    "\n",
-    "    output_dir = Path(\"../../data/processed\")\n",
-    "\n",
-    "    output_dir.mkdir(\n",
-    "        parents=True,\n",
-    "        exist_ok=True\n",
-    "    )\n",
-    "\n",
-    "    output_file = (\n",
-    "        output_dir /\n",
-    "        \"traffic_cleaned.csv\"\n",
-    "    )\n",
-    "\n",
-    "    df.to_csv(\n",
-    "        output_file,\n",
-    "        index=False\n",
-    "    )\n",
-    "\n",
-    "    logger.info(\n",
-    "        f\"Cleaned dataset saved to {output_file}\"\n",
-    "    )"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 11,
-   "id": "2a37975e-9875-488a-b93f-d4668471b1eb",
-   "metadata": {},
-   "outputs": [],
-   "source": [
-    "def main():\n",
-    "\n",
-    "    try:\n",
-    "\n",
-    "        data_path = (\n",
-    "            \"../../data/raw/\"\n",
-    "            \"Metro_Interstate_Traffic_Volume.csv\"\n",
-    "        )\n",
-    "\n",
-    "        # Step 1: Load Data\n",
-    "        df = load_data(data_path)\n",
-    "\n",
-    "        # Step 2: Validate Schema\n",
-    "        validate_schema(df)\n",
-    "\n",
-    "        # Step 3: Standardise Categories\n",
-    "        df = standardize_categorical_values(df)\n",
-    "\n",
-    "        # Step 4: Parse DateTime\n",
-    "        df = parse_datetime(df)\n",
-    "\n",
-    "        # Step 5: Remove Duplicates\n",
-    "        df = remove_duplicates(df)\n",
-    "\n",
-    "        # Step 6: Detect Outliers\n",
-    "        df, invalid_temp, invalid_rain = detect_outliers(df)\n",
-    "\n",
-    "        # Step 7: Impute Outliers\n",
-    "        df = impute_outliers(\n",
-    "            df,\n",
-    "            invalid_temp,\n",
-    "            invalid_rain\n",
-    "        )\n",
-    "\n",
-    "        # Step 8: Save Cleaned Data\n",
-    "        save_cleaned_data(df)\n",
-    "\n",
-    "        logger.info(\n",
-    "            \"Data pipeline completed successfully.\"\n",
-    "        )\n",
-    "\n",
-    "    except Exception:\n",
-    "\n",
-    "        logger.error(\n",
-    "            \"Pipeline failed.\",\n",
-    "            exc_info=True\n",
-    "        )\n",
-    "\n",
-    "\n",
-    "if __name__ == \"__main__\":\n",
-    "    main()"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": null,
-   "id": "d534712b-eac1-4862-a344-1d599ff64735",
-   "metadata": {},
-   "outputs": [],
-   "source": []
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python [conda env:base] *",
-   "language": "python",
-   "name": "conda-base-py"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.13.9"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+import pandas as pd
+import logging
+from pathlib import Path
+
+# Configure Logging
+LOG_DIR = Path("../logs")
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+logging.basicConfig(
+    filename=LOG_DIR / "pipeline.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+# ==========================================
+# Define Expected Schema
+# ==========================================
+EXPECTED_COLUMNS = [
+    "holiday",
+    "temp",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "weather_main",
+    "weather_description",
+    "date_time",
+    "traffic_volume"
+]
+
+# ==========================================
+#Load CSV With Exception Handling
+# ==========================================
+def load_data(file_path):
+    try:
+        df = pd.read_csv(file_path)
+
+        logger.info(
+            "Dataset loaded successfully. "
+            f"Rows={df.shape[0]}, Columns={df.shape[1]}"
+        )
+
+        return df
+
+    except FileNotFoundError:
+        logger.error(
+            f"File not found: {file_path}",
+            exc_info=True
+        )
+        raise
+
+    except pd.errors.ParserError:
+        logger.error(
+            "CSV parsing error.",
+            exc_info=True
+        )
+        raise
+        
+# ==========================================
+# Validate Schema
+# ==========================================
+def validate_schema(df):
+    missing_columns = [
+        col for col in EXPECTED_COLUMNS
+        if col not in df.columns
+    ]
+
+    if missing_columns:
+
+        logger.error(
+            f"Missing columns: {missing_columns}"
+        )
+
+        raise ValueError(
+            f"Schema validation failed. Missing columns: {missing_columns}"
+        )
+
+    logger.info(
+        "Schema validation completed successfully."
+    )
+
+# ==========================================
+# Standardise Categorical Values
+# ==========================================
+
+def standardize_categorical_values(df):
+    """
+    Standardize categorical columns.
+    """
+
+    df["weather_main"] = (
+        df["weather_main"]
+        .astype(str)
+        .str.strip()
+        .str.title()
+    )
+
+    df["weather_description"] = (
+        df["weather_description"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+    )
+
+    df["holiday"] = (
+        df["holiday"]
+        .astype(str)
+        .str.strip()
+    )
+
+    logger.info(
+        "Categorical value standardization completed."
+    )
+
+    return df
+
+# ==========================================
+#Parse and Validate DateTime
+# ==========================================
+def parse_datetime(df):
+
+    df["date_time"] = pd.to_datetime(
+        df["date_time"],
+        errors="coerce"
+    )
+
+    invalid_dates = df["date_time"].isna().sum()
+
+    if invalid_dates > 0:
+
+        logger.warning(
+            f"Found {invalid_dates} invalid date values."
+        )
+
+        df = df.dropna(subset=["date_time"])
+
+    logger.info(
+        "DateTime parsing completed successfully."
+    )
+
+    return df
+
+# ==========================================
+#Remove Duplicate Rows
+# ==========================================
+def remove_duplicates(df):
+
+    duplicate_count = df.duplicated().sum()
+
+    if duplicate_count > 0:
+
+        df = df.drop_duplicates()
+
+        logger.warning(
+            f"Removed {duplicate_count} duplicate rows."
+        )
+
+    else:
+
+        logger.info(
+            "No duplicate rows detected."
+        )
+
+    return df
+
+# ==========================================
+# Detect Impossible Values
+# ==========================================
+def detect_outliers(df):
+
+    # Invalid temperature
+    invalid_temp = df["temp"] <= 0
+
+    invalid_temp_count = invalid_temp.sum()
+
+    # Invalid rainfall
+    invalid_rain = df["rain_1h"] > 9000
+
+    invalid_rain_count = invalid_rain.sum()
+
+    logger.warning(
+        f"Detected {invalid_temp_count} invalid temperature values."
+    )
+
+    logger.warning(
+        f"Detected {invalid_rain_count} rainfall outliers."
+    )
+
+    return df, invalid_temp, invalid_rain
+
+# ==========================================
+# Imputed Values
+# ==========================================
+
+def impute_outliers(df, invalid_temp, invalid_rain):
+
+    invalid_temp_count = invalid_temp.sum()
+    invalid_rain_count = invalid_rain.sum()
+
+    df["month"] = df["date_time"].dt.month
+
+    for month in df["month"].unique():
+
+        month_mask = df["month"] == month
+
+        temp_median = df.loc[
+            month_mask & (~invalid_temp),
+            "temp"
+        ].median()
+
+        rain_median = df.loc[
+            month_mask & (~invalid_rain),
+            "rain_1h"
+        ].median()
+
+        df.loc[
+            month_mask & invalid_temp,
+            "temp"
+        ] = temp_median
+
+        df.loc[
+            month_mask & invalid_rain,
+            "rain_1h"
+        ] = rain_median
+
+    logger.warning(
+        f"Imputed {invalid_temp_count} invalid temperature values using monthly median."
+    )
+
+    logger.warning(
+        f"Imputed {invalid_rain_count} rainfall outliers using monthly median."
+    )
+
+    return df
+
+# ==========================================
+# Save Cleaned Dataset
+# ==========================================
+from pathlib import Path
+
+def save_cleaned_data(df):
+
+    output_dir = Path("../../data/processed")
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    output_file = (
+        output_dir /
+        "traffic_cleaned.csv"
+    )
+
+    df.to_csv(
+        output_file,
+        index=False
+    )
+
+    logger.info(
+        f"Cleaned dataset saved to {output_file}"
+    )
+
+
+# ==========================================
+# Main Function
+# ==========================================
+def main():
+
+    try:
+
+        data_path = (
+            "../../data/raw/"
+            "Metro_Interstate_Traffic_Volume.csv"
+        )
+
+        # Step 1: Load Data
+        df = load_data(data_path)
+
+        # Step 2: Validate Schema
+        validate_schema(df)
+
+        # Step 3: Standardise Categories
+        df = standardize_categorical_values(df)
+
+        # Step 4: Parse DateTime
+        df = parse_datetime(df)
+
+        # Step 5: Remove Duplicates
+        df = remove_duplicates(df)
+
+        # Step 6: Detect Outliers
+        df, invalid_temp, invalid_rain = detect_outliers(df)
+
+        # Step 7: Impute Outliers
+        df = impute_outliers(
+            df,
+            invalid_temp,
+            invalid_rain
+        )
+
+        # Step 8: Save Cleaned Data
+        save_cleaned_data(df)
+
+        logger.info(
+            "Data pipeline completed successfully."
+        )
+
+    except Exception:
+
+        logger.error(
+            "Pipeline failed.",
+            exc_info=True
+        )
+
+
+if __name__ == "__main__":
+    main()
