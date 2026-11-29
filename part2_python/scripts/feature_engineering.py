@@ -13,10 +13,10 @@ LOG_DIR.mkdir(parents=True, exist_ok=True)
 logging.basicConfig(
     filename=LOG_DIR / "feature_engineering.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
 )
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("feature_engineering")
 
 # ==========================================
 # Load Cleaned Dataset

@@ -13,10 +13,11 @@ LOG_DIR.mkdir(parents=True, exist_ok=True)
 logging.basicConfig(
     filename=LOG_DIR / "visualisations.log",
     level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
+    filemode="w", 
+   format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
 )
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("visualisations")
 
 # ==========================================
 # Load Dataset
