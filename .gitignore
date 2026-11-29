@@ -33,7 +33,7 @@ desktop.ini
 .idea/
 
 # Machine Learning Models
-*.pkl
+# *.pkl
 *.joblib
 *.h5
 *.keras
