@@ -173,6 +173,8 @@ Although the Random Forest Regressor achieved the strongest numerical performanc
 
 ## Training History
 
+![alt text](image-9.png)
+
 The training and validation loss curves demonstrated:
 
 - Rapid reduction in error during early epochs
@@ -182,11 +184,14 @@ The training and validation loss curves demonstrated:
 
 These observations indicate that the model learned effectively from the training data and generalised well to unseen observations.
 
+
 ---
 
 # Prediction Visualisation
 
 ## Actual vs Predicted Traffic Volume
+
+![alt text](image-10.png)
 
 The comparison between actual and predicted traffic volumes showed that:
 
@@ -212,6 +217,8 @@ Therefore, a Random Forest Regressor was trained using the same features and tar
 ---
 
 # SHAP Results
+
+![alt text](image-11.png)
 
 ## Most Important Features
 
@@ -287,6 +294,8 @@ Key logged events include:
 - Random Forest explainability model training
 - SHAP analysis completion
 - Plot generation
+
+![alt text](image-12.png)
 
 The trained model was saved as:
 
