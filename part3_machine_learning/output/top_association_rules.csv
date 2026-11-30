@@ -1,0 +1,11 @@
+antecedents,consequents,support,confidence,lift
+frozenset({'TimeOfDay_Night'}),"frozenset({'DayType_Weekday', 'congestion_category_Low', 'WeatherCategory_Clear'})",0.052088737626330754,0.17611563289362897,3.3385066885308023
+"frozenset({'DayType_Weekday', 'congestion_category_Low', 'WeatherCategory_Clear'})",frozenset({'TimeOfDay_Night'}),0.052088737626330754,0.987411487018096,3.3385066885308023
+frozenset({'TimeOfDay_Night'}),"frozenset({'DayType_Weekday', 'congestion_category_Low'})",0.16635192064249693,0.5624473758069043,3.328337430677551
+"frozenset({'DayType_Weekday', 'congestion_category_Low'})",frozenset({'TimeOfDay_Night'}),0.16635192064249693,0.9844037823897827,3.328337430677551
+"frozenset({'TimeOfDay_Night', 'DayType_Weekday'})",frozenset({'congestion_category_Low'}),0.16635192064249693,0.7845747283938533,3.1382337874254675
+frozenset({'congestion_category_Low'}),"frozenset({'TimeOfDay_Night', 'DayType_Weekday'})",0.16635192064249693,0.6653938739935253,3.1382337874254675
+"frozenset({'TimeOfDay_Night', 'WeatherCategory_Clear'})","frozenset({'DayType_Weekday', 'congestion_category_Low'})",0.052088737626330754,0.5284210526315789,3.1269833308556914
+"frozenset({'DayType_Weekday', 'congestion_category_Low'})","frozenset({'TimeOfDay_Night', 'WeatherCategory_Clear'})",0.052088737626330754,0.30824020631217,3.1269833308556914
+"frozenset({'TimeOfDay_Night', 'DayType_Weekday'})","frozenset({'congestion_category_Low', 'WeatherCategory_Clear'})",0.052088737626330754,0.24566898306743662,3.115276654492255
+"frozenset({'congestion_category_Low', 'WeatherCategory_Clear'})","frozenset({'TimeOfDay_Night', 'DayType_Weekday'})",0.052088737626330754,0.6605263157894737,3.1152766544922548
