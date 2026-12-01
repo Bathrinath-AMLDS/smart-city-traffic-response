@@ -1,0 +1,11 @@
+DayType,Hour,AverageTraffic,Recommendation
+Weekday,2.0,301.9828178694158,"For a weekday journey, consider travelling between 02:00 and 03:00. Historical traffic volumes average approximately 302 vehicles, which is lower than peak travel periods."
+Weekday,3.0,362.28983516483515,"For a weekday journey, consider travelling between 03:00 and 04:00. Historical traffic volumes average approximately 362 vehicles, which is lower than peak travel periods."
+Weekday,1.0,396.9130434782609,"For a weekday journey, consider travelling between 01:00 and 02:00. Historical traffic volumes average approximately 397 vehicles, which is lower than peak travel periods."
+Weekday,0.0,651.68690313779,"For a weekday journey, consider travelling between 00:00 and 01:00. Historical traffic volumes average approximately 652 vehicles, which is lower than peak travel periods."
+Weekday,4.0,832.6610962566845,"For a weekday journey, consider travelling between 04:00 and 05:00. Historical traffic volumes average approximately 833 vehicles, which is lower than peak travel periods."
+Weekend,4.0,375.4201680672269,"For a weekend journey, consider travelling between 04:00 and 05:00. Historical traffic volumes average approximately 375 vehicles, which is lower than peak travel periods."
+Weekend,3.0,393.6115992970123,"For a weekend journey, consider travelling between 03:00 and 04:00. Historical traffic volumes average approximately 394 vehicles, which is lower than peak travel periods."
+Weekend,2.0,611.1719858156029,"For a weekend journey, consider travelling between 02:00 and 03:00. Historical traffic volumes average approximately 611 vehicles, which is lower than peak travel periods."
+Weekend,5.0,639.2372322899506,"For a weekend journey, consider travelling between 05:00 and 06:00. Historical traffic volumes average approximately 639 vehicles, which is lower than peak travel periods."
+Weekend,1.0,805.7173913043479,"For a weekend journey, consider travelling between 01:00 and 02:00. Historical traffic volumes average approximately 806 vehicles, which is lower than peak travel periods."

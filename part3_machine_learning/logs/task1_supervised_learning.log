@@ -1,0 +1,11 @@
+2026-11-30 07:26:56,231 - INFO - task1_supervised_learning - Dataset loaded. Shape=(48187, 30)
+2026-11-30 07:26:56,268 - INFO - task1_supervised_learning - Created congestion category and proxy accident-risk label.
+2026-11-30 07:26:56,268 - INFO - task1_supervised_learning - Generated high-risk class distribution.
+2026-11-30 07:26:56,273 - WARNING - task1_supervised_learning - Target variable exhibits moderate class imbalance.
+2026-11-30 07:27:08,664 - INFO - task1_supervised_learning - Logistic Regression training completed.
+2026-11-30 07:27:25,068 - INFO - task1_supervised_learning - Random Forest Regressor training completed.
+2026-11-30 07:27:25,093 - INFO - task1_supervised_learning - Random Forest Classifier training completed.
+2026-11-30 07:27:25,101 - INFO - task1_supervised_learning - Linear Regression training completed.
+2026-11-30 07:27:27,891 - INFO - matplotlib.font_manager - generated new fontManager
+2026-11-30 07:27:33,936 - INFO - task1_supervised_learning - All models saved successfully.
+2026-11-30 09:11:00,541 - WARNING - Comm - No such comm: 2ba08c9d-0d7a-44d0-964a-bdd8671d12ee

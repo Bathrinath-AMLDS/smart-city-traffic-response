@@ -1,0 +1,9 @@
+2026-11-30 07:39:20,195 - INFO - task2_unsupervised_learning - Dataset loaded. Shape=(48187, 30)
+2026-11-30 07:39:21,819 - INFO - task2_unsupervised_learning - Feature scaling completed for clustering variables.
+2026-11-30 07:39:25,675 - INFO - task2_unsupervised_learning - Elbow Method completed.
+2026-11-30 07:39:25,873 - INFO - task2_unsupervised_learning - K-Means clustering completed with 4 clusters.
+2026-11-30 07:39:54,992 - INFO - task2_unsupervised_learning - Silhouette score calculated: 0.3190
+2026-11-30 07:39:55,012 - INFO - task2_unsupervised_learning - Cluster summary generated.
+2026-11-30 07:39:59,775 - INFO - task2_unsupervised_learning - Generated 88 association rules.
+2026-11-30 07:39:59,815 - INFO - task2_unsupervised_learning - Top association rules exported successfully.
+

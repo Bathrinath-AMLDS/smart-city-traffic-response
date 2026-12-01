@@ -1,0 +1,7 @@
+2026-11-29 12:12:21,198 - INFO - Loaded dataset with 48187 rows and 30 columns.
+2026-11-29 12:12:21,402 - INFO - Figure saved: ../output/figures/traffic_by_hour.png
+2026-11-29 12:12:21,570 - INFO - Figure saved: ../output/figures/weekday_vs_weekend.png
+2026-11-29 12:12:22,248 - INFO - Figure saved: ../output/figures/temperature_vs_traffic.png
+2026-11-29 12:12:22,248 - INFO - All visualisations created successfully.
+2026-11-29 12:21:41,175 - ERROR - No such comm target registered: jupyter.widget.control
+2026-11-29 12:21:41,177 - WARNING - No such comm: 9374e092-5d06-43fc-90f8-2029c38e731b

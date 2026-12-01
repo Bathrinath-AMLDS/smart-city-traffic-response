@@ -1,0 +1,11 @@
+2026-11-29 12:05:00,360 - INFO - pipeline - Dataset loaded successfully. Rows=48204, Columns=9
+2026-11-29 12:05:00,361 - INFO - pipeline - Schema validation completed successfully.
+2026-11-29 12:05:00,415 - INFO - pipeline - Categorical value standardization completed.
+2026-11-29 12:05:00,443 - INFO - pipeline - DateTime parsing completed successfully.
+2026-11-29 12:05:00,494 - WARNING - pipeline - Removed 17 duplicate rows.
+2026-11-29 12:05:00,496 - WARNING - pipeline - Detected 10 invalid temperature values.
+2026-11-29 12:05:00,496 - WARNING - pipeline - Detected 1 rainfall outliers.
+2026-11-29 12:05:00,533 - WARNING - pipeline - Imputed 10 invalid temperature values using monthly median.
+2026-11-29 12:05:00,533 - WARNING - pipeline - Imputed 1 rainfall outliers using monthly median.
+2026-11-29 12:05:00,823 - INFO - pipeline - Cleaned dataset saved to ..\..\data\processed\traffic_cleaned.csv
+2026-11-29 12:05:00,823 - INFO - pipeline - Data pipeline completed successfully.

@@ -1,0 +1,4 @@
+2026-11-29 12:06:29,525 - INFO - feature_engineering - Dataset before feature engineering: 48187 rows, 10 columns.
+2026-11-29 12:06:30,522 - INFO - feature_engineering - Dataset after feature engineering: 48187 rows, 30 columns.
+2026-11-29 12:06:30,522 - INFO - feature_engineering - Feature engineered dataset saved successfully.
+2026-11-29 12:06:30,522 - INFO - feature_engineering - Feature engineering completed successfully.

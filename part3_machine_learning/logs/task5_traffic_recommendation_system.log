@@ -1,0 +1,6 @@
+2026-12-01 15:45:16,843 - INFO - task5_traffic_recommendation_system - Dataset loaded. Shape=(48187, 30)
+2026-12-01 15:45:16,953 - INFO - task5_traffic_recommendation_system - travel_time_recommendations.csv exported.
+2026-12-01 15:45:16,956 - INFO - task5_traffic_recommendation_system - recommendation_examples.csv exported.
+2026-12-01 15:45:16,957 - INFO - task5_traffic_recommendation_system - Travel recommendation system executed.
+2026-12-01 15:45:16,958 - INFO - task5_traffic_recommendation_system - Travel recommendations created.
+2026-12-01 15:45:16,958 - INFO - task5_traffic_recommendation_system - 10 recommendations generated.

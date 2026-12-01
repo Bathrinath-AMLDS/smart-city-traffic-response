@@ -1,0 +1,10 @@
+2026-11-30 14:06:52,993 - INFO - task3_deep_learning - Dataset loaded. Shape=(48187, 30)
+2026-11-30 14:07:41,098 - WARNING - tensorflow - TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+2026-11-30 14:10:32,597 - INFO - task3_deep_learning - LSTM training completed.
+2026-11-30 14:10:32,675 - INFO - task3_deep_learning - LSTM model saved successfully.
+2026-11-30 14:10:34,559 - INFO - task3_deep_learning - LSTM Evaluation Results - MAE=416.84, RMSE=644.57, R2=0.8927
+2026-11-30 14:23:55,203 - INFO - task3_deep_learning - Random Forest explainability model trained.
+2026-11-30 14:23:55,203 - INFO - task3_deep_learning - SHAP analysis completed.
+2026-11-30 14:23:55,203 - INFO - task3_deep_learning - LSTM training history plot generated.
+2026-11-30 14:23:55,204 - INFO - task3_deep_learning - Actual vs predicted plot generated.
+

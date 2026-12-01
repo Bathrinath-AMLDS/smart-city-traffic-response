@@ -19,7 +19,7 @@ env/
 *.sqlite3
 
 # Logs
-*.log
+# *.log
 
 # Operating System Files
 .DS_Store

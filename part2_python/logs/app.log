@@ -1,0 +1,21 @@
+2026-11-29 12:28:16,475 - INFO - numexpr.utils - NumExpr defaulting to 16 threads.
+2026-11-29 12:29:07,926 - INFO - traffic_app - Command=query_datetime Argument=2016-09-05 14:00:00
+2026-11-29 12:30:22,581 - INFO - traffic_app - Command=peak_traffic_hours
+2026-11-29 12:32:01,778 - INFO - traffic_app - Command=weekday_vs_weekend
+2026-11-29 12:32:37,868 - INFO - traffic_app - Command=recommended_travel_times
+2026-11-29 12:33:18,682 - INFO - traffic_app - Application closed.
+2026-11-29 17:42:08,310 - INFO - traffic_app - Command=query_datetime Argument=abc123
+2026-11-29 17:42:08,333 - ERROR - traffic_app - Invalid datetime supplied: abc123
+2026-11-29 17:45:03,165 - INFO - traffic_app - Application closed.
+2026-11-29 18:46:03,716 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-29 18:46:03,722 - WARNING - Comm - No such comm: 4805be25-c3fa-46a7-9787-75c603992752
+2026-11-29 19:18:16,272 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-29 19:18:16,277 - WARNING - Comm - No such comm: c160271f-b5a2-4866-9784-4d5b70c55ef3
+2026-11-29 19:50:40,146 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-29 19:50:40,155 - WARNING - Comm - No such comm: 5d43a9e7-6d7f-4b75-82c5-207dfbd404a7
+2026-11-29 20:53:06,151 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-29 20:53:06,159 - WARNING - Comm - No such comm: d947b5c8-4fc7-4c00-98bc-901579ad1e30
+2026-11-29 20:55:35,736 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-29 20:55:35,740 - WARNING - Comm - No such comm: 50ef9c19-ffe1-4f41-b7f6-33c8648687ec
+2026-11-30 05:14:37,779 - ERROR - ipykernel.comm - No such comm target registered: jupyter.widget.control
+2026-11-30 05:14:37,784 - WARNING - Comm - No such comm: 60e3c0ce-38ea-4697-9e25-6e2a676e9573
