@@ -50,7 +50,26 @@ smart-city-traffic-response/
 │
 └── .gitignore
 ```
+Part 1 – Data Analytics
+Contains SQL analysis, statistics, Power BI dashboards and traffic insights.
 
+Part 2 – Python
+Contains feature engineering, data pipelines, visualisations, CLI application and logs.
+
+Part 3 – Machine Learning
+Contains supervised learning, unsupervised learning, deep learning, MLflow tracking, recommendation systems, deployment simulation, monitoring and responsible AI documentation.
+
+Key Part 3 Deliverables
+Machine Learning Models
+MLflow Experiment Tracking
+Traffic Recommendation System
+Flask Deployment Simulation
+Monitoring Dashboard
+Responsible AI Report
+Final Capstone Report
+
+Location:
+part3_machine_learning/
 ---
 
 # Part 1 – Data Analytics
@@ -260,6 +279,8 @@ The consolidated Part 3 summary report is available in:
 ```text
 part3_machine_learning/capstone_part3_final_report.md
 ```
+
+
 
 ---
 
