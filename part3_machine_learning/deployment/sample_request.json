@@ -1,0 +1,10 @@
+{
+    "Hour": 10,
+    "DayOfWeek": 2,
+    "IsWeekend": 0,
+    "Hour_Sin": 0.5,
+    "Hour_Cos": -0.8,
+    "temp_scaled": 0.6,
+    "clouds_all": 40,
+    "HasPrecipitation": 0
+}

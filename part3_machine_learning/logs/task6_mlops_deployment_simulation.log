@@ -1,0 +1,12 @@
+2026-12-01 16:24:49,512 - INFO - task6_mlops_deployment_simulation - Output directories created.
+2026-12-01 16:24:52,864 - INFO - task6_mlops_deployment_simulation - Dataset loaded. Shape=(48187, 30)
+2026-12-01 16:25:05,228 - INFO - task6_mlops_deployment_simulation - Models trained.
+2026-12-01 16:25:05,757 - INFO - task6_mlops_deployment_simulation - model_versions.csv exported.
+2026-12-01 16:25:05,758 - INFO - task6_mlops_deployment_simulation - Model version table created.
+2026-12-01 16:25:06,132 - INFO - task6_mlops_deployment_simulation - Random Forest model saved.
+2026-12-01 16:25:06,134 - INFO - task6_mlops_deployment_simulation - Flask deployment mock-up created.
+2026-12-01 16:25:06,148 - INFO - task6_mlops_deployment_simulation - drift_results.csv exported.
+2026-12-01 16:25:06,148 - INFO - task6_mlops_deployment_simulation - Drift analysis completed.
+2026-12-01 16:25:06,160 - INFO - task6_mlops_deployment_simulation - monitoring_dashboard.csv exported.
+2026-12-01 16:25:06,160 - INFO - task6_mlops_deployment_simulation - Monitoring status=PASS
+2026-12-01 16:25:06,160 - INFO - task6_mlops_deployment_simulation - Task 6 completed successfully.
