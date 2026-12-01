@@ -59,17 +59,6 @@ Contains feature engineering, data pipelines, visualisations, CLI application an
 Part 3 – Machine Learning
 Contains supervised learning, unsupervised learning, deep learning, MLflow tracking, recommendation systems, deployment simulation, monitoring and responsible AI documentation.
 
-Key Part 3 Deliverables
-Machine Learning Models
-MLflow Experiment Tracking
-Traffic Recommendation System
-Flask Deployment Simulation
-Monitoring Dashboard
-Responsible AI Report
-Final Capstone Report
-
-Location:
-part3_machine_learning/
 ---
 
 # Part 1 – Data Analytics
