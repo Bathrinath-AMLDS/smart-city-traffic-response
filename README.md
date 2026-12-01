@@ -1,133 +1,291 @@
-Smart City Traffic Intelligence: From Data Analytics to AI-Powered Mobility
-AI, ML and Data Science Capstone Project
+# Smart City Traffic Response Capstone
 
-Student Information
-Name: Bathrinath Aravamudhan
-Programme: AI, ML and Data Science
-Institution: NUS School of Computing (Emeritus)
+## Overview
 
-Project Overview
-This capstone project focuses on building an end-to-end Smart City Traffic Intelligence solution using the Metro Interstate Traffic Volume dataset.
+The Smart City Traffic Response project applies data analytics, machine learning, MLOps and responsible AI principles to analyse and predict traffic patterns using historical traffic and weather data.
 
-The project is divided into three connected parts:
+The project follows a complete end-to-end analytics and AI lifecycle:
 
-Part 1 – Data Analytics
-SQL Data Analysis
-Descriptive Statistics
-Correlation Analysis
-Probability Analysis
-Power BI Dashboard Development
-Part 2 – Python Analytics Pipeline
-Data Pipeline Construction
-Data Cleaning and Validation
-Feature Engineering
-Data Visualisation
-Command-Line Analytics Application
-Logging and Reproducibility
-Part 3 – Machine Learning and AI
-Supervised Learning
-Unsupervised Learning
-Deep Learning
-Explainable AI (SHAP/LIME)
-Recommendation System
-MLOps and Deployment Simulation
-Responsible AI Assessment
+1. Data Analytics
+2. Python Data Processing
+3. Machine Learning
+4. MLOps and Deployment Simulation
+5. Responsible and Sustainable AI
 
-Dataset
-Dataset: Metro Interstate Traffic Volume
+The objective is to demonstrate how data-driven techniques can support intelligent transportation and smart-city decision-making.
 
-Description: Hourly westbound I-94 traffic observations near Minneapolis–Saint Paul, including:
-Traffic Volume
-Temperature
-Rainfall
-Snowfall
-Cloud Coverage
-Weather Conditions
-Holiday Information
-Date and Time
+---
 
-Project Progress
-Project Progress
-Part 1 – Data Analytics
-✅ Complete
+# Dataset Statement
 
-Part 2 – Python Analytics Pipeline
-⬜ Not Started
+This project uses the **Metro Interstate Traffic Volume Dataset**.
 
-Part 3 – Machine Learning and AI
-⬜ Not Started
+A dedicated traffic accident dataset was **not used** in this project.
 
+Traffic volume was therefore treated as a **documented proxy** for congestion and traffic-risk conditions when developing:
 
-Repository Structure
+- Predictive models
+- Recommendation systems
+- Deployment simulations
+- Monitoring workflows
+
+This limitation is discussed within the Responsible and Sustainable AI assessment.
+
+---
+
+# Repository Structure
+
+```text
 smart-city-traffic-response/
-│
+
 ├── data/
-│   └── raw/
-│       ├── Metro_Interstate_Traffic_Volume.csv
-│       └── traffic.sqbpro
 │
 ├── part1_data_analytics/
-│   │
-│   ├── powerbi/
-│   │   ├── Traffic_Intelligence_Dashboard.pbix
-│   │   │
-│   │   └── Screenshots/
-│   │       ├── 07_daily_traffic_trends.png
-│   │       ├── 08_hourly_traffic_patterns.png
-│   │       ├── 09_weather_impact.png
-│   │       ├── 10_temperature_vs_traffic.png
-│   │       └── 11_KPI_Cards.png
-│   │
-│   ├── reports/
-│   │   ├── task1_sql_analysis.md
-│   │   ├── task2_descriptive_statistics.md
-│   │   ├── task2_correlation_analysis.md
-│   │   ├── task3_probability_analysis.md
-│   │   ├── task3_conditional_probability_analysis.md
-│   │   ├── task4_powerbi_data_preparation.md
-│   │   ├── task4_powerbi_dashboard_analysis.md
-│   │   ├── task4_powerbi_kpi_filters.md
-│   │   └── Data_Analytics_Insights_Report.pdf
-│   │
-│   └── sql/
-│       ├── traffic_analysis.sql
-│       ├── descriptive_statistics.sql
-│       ├── correlation_analysis.sql
-│       ├── probability_analysis.sql
-│       └── conditional_probability_analysis.sql
 │
-├── .gitattributes
-├── .gitignore
-└── README.md
+├── part2_python/
+│
+├── part3_machine_learning/
+│
+├── README.md
+│
+└── .gitignore
+```
 
-Technologies Used
-Python
-Pandas
-NumPy
-SQLite
-SQL
-Power BI
-Matplotlib
-Seaborn
-Scikit-Learn
-TensorFlow / Keras
-Git
-GitHub
-Future Work
+---
 
-Upcoming tasks include:
+# Part 1 – Data Analytics
 
-Power BI Dashboard
-Python Pipeline Development
-Feature Engineering
-Machine Learning Models
-Deep Learning Models
-Explainable AI
-Recommendation System
-MLOps and Deployment Simulation
+The data analytics section focuses on exploratory analysis and business understanding.
 
+Contents include:
 
-Author
+- SQL analysis
+- Statistical analysis
+- Power BI dashboards
+- Traffic insight reporting
 
+Directory:
+
+```text
+part1_data_analytics/
+```
+
+---
+
+# Part 2 – Python Development
+
+The Python section focuses on feature engineering and pipeline development.
+
+Contents include:
+
+- Data processing pipelines
+- Feature engineering
+- Data visualisation
+- CLI application
+- Logging
+
+Directory:
+
+```text
+part2_python/
+```
+
+---
+
+# Part 3 – Machine Learning and MLOps
+
+The machine learning section contains all predictive modelling and deployment activities.
+
+Directory:
+
+```text
+part3_machine_learning/
+```
+
+---
+
+## Task 1 – Supervised Learning
+
+Models implemented:
+
+- Linear Regression
+- Random Forest Regressor
+
+Objective:
+
+- Predict traffic volume
+
+---
+
+## Task 2 – Unsupervised Learning
+
+Techniques implemented:
+
+- K-Means Clustering
+- Association Rule Mining
+
+Objective:
+
+- Discover hidden traffic patterns
+
+---
+
+## Task 3 – Deep Learning and Explainability
+
+Techniques implemented:
+
+- LSTM Neural Network
+- SHAP Explainability
+
+Objective:
+
+- Forecast traffic volume and explain model behaviour
+
+---
+
+## Task 4 – Advanced AI Technique
+
+Technique implemented:
+
+- MLflow Experiment Tracking
+
+Capabilities:
+
+- Experiment management
+- Parameter logging
+- Metric logging
+- Model comparison
+
+---
+
+## Task 5 – Traffic Recommendation System
+
+Features:
+
+- Travel timing recommendations
+- Weather-aware recommendations
+- Low-traffic period identification
+
+Example:
+
+> "For a weekday journey, consider travelling between 02:00 and 03:00 when traffic volumes are typically lower."
+
+---
+
+## Task 6 – MLOps and Deployment Simulation
+
+Components:
+
+- Model versioning
+- Flask deployment mock-up
+- Feature drift monitoring
+- PASS/ALERT monitoring dashboard
+
+---
+
+## Task 7 – Responsible and Sustainable AI
+
+Topics covered:
+
+- Bias and fairness analysis
+- Dataset limitations
+- Governance
+- Sustainability
+- Responsible AI recommendations
+
+---
+
+# Key Results
+
+## Best Traditional Machine Learning Model
+
+Random Forest Regressor
+
+Performance:
+
+```text
+MAE  = 253.97
+
+RMSE = 454.78
+
+R²   = 0.9483
+```
+
+---
+
+## Deep Learning Model
+
+LSTM Neural Network
+
+Successfully modelled temporal traffic patterns and provided strong predictive performance.
+
+---
+
+## Recommendation System
+
+Generated practical travel recommendations based on:
+
+- Time of day
+- Day type
+- Weather conditions
+
+---
+
+# MLOps Components
+
+Implemented:
+
+- MLflow experiment tracking
+- Model versioning
+- Deployment simulation
+- Monitoring
+- Alerting
+
+The project demonstrates a simplified production-oriented machine learning workflow.
+
+---
+
+# Reports
+
+Project reports can be found in:
+
+```text
+part1_data_analytics/
+part2_python/
+part3_machine_learning/reports/
+```
+
+The consolidated Part 3 summary report is available in:
+
+```text
+part3_machine_learning/capstone_part3_final_report.md
+```
+
+---
+
+# How to Run
+
+## Environment
+
+```bash
+conda activate capstone
+```
+
+## Execute Notebooks
+
+Run in sequence:
+
+```text
+Task 1 – Supervised Learning
+Task 2 – Unsupervised Learning
+Task 3 – Deep Learning
+Task 4 – MLflow Experiment Tracking
+Task 5 – Recommendation System
+Task 6 – MLOps and Deployment Simulation
+Task 7 – Responsible AI
+```
+
+---
+
+# Author
 Bathrinath Aravamudhan
-AI, ML and Data Science Capstone Project
